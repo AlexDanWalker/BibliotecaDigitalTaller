@@ -15,18 +15,27 @@ MySQL Server
 Navegador moderno (Chrome, Edge, Firefox)
 
 1. Clonar el proyecto
+
+``` bash
 git clone <URL_DEL_REPOSITORIO>
 cd BibliotecaDigitalMVC
+``` 
 
 2. Configurar la base de datos
 
 Crear base de datos en MySQL:
 
+
+``` bash
 CREATE DATABASE BibliotecaDB;
+
+``` 
 
 
 Configurar la cadena de conexión en appsettings.json:
 
+
+``` bash
 {
   "ConnectionStrings": {
     "DefaultConnection": "server=localhost;database=BibliotecaDB;user=root;password=TU_CONTRASEÑA;"
@@ -40,6 +49,7 @@ Configurar la cadena de conexión en appsettings.json:
   "AllowedHosts": "*"
 }
 
+``` 
 
  Reemplaza TU_CONTRASEÑA por la contraseña de tu usuario MySQL.
 
@@ -47,10 +57,14 @@ Configurar la cadena de conexión en appsettings.json:
 
 Desde la terminal o el Package Manager Console:
 
+
+``` bash
 dotnet add package Microsoft.EntityFrameworkCore
 dotnet add package Microsoft.EntityFrameworkCore.Design
 dotnet add package Pomelo.EntityFrameworkCore.MySql
 
+
+``` 
 
 Pomelo.EntityFrameworkCore.MySql es el proveedor para MySQL.
 
@@ -60,18 +74,31 @@ Microsoft.EntityFrameworkCore.Design permite usar herramientas de migración.
 
 Crear migración inicial:
 
+
+```bash 
 dotnet ef migrations add InitialCreate
+
+``` 
 
 
 Aplicar migración para crear tablas:
 
+
+``` bash
 dotnet ef database update
+
+``` 
 
 
 Esto creará las tablas de Usuarios, Libros y Préstamos según tu DbContext.
 
 5. Ejecutar el proyecto
+
+
+``` bash
 dotnet run
+
+``` 
 
 
 Abre tu navegador en https://localhost:5001 (HTTPS) o http://localhost:5000 (HTTP)
